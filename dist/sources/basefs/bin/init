@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+export PATH=/usr/bin:/usr/sbin:/bin:/sbin
+export HOME=/root TERM=linux
+
+mkdir -p /proc /sys /dev /run /tmp /root
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs tmpfs /tmp
+mount -t devtmpfs devtmpfs /dev
+
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /dev/shm
+mount -t tmpfs tmpfs /run
+
+ln -sfn /proc/self/fd   /dev/fd
+ln -sfn /proc/self/fd/0 /dev/stdin
+ln -sfn /proc/self/fd/1 /dev/stdout
+ln -sfn /proc/self/fd/2 /dev/stderr
+
+cat /etc/hostname > /proc/sys/kernel/hostname
+
+cd "${HOME}"
+
+while :; do
+    setsid agetty console linux
+    sleep 1
+done

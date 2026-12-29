@@ -1,0 +1,4 @@
+/host-packages
+/initramfs
+/iso/*
+!/iso/limine.conf

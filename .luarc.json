@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.builtin": {
+    "basic": "enable",
+    "coroutine": "disable",
+    "debug": "disable",
+    "io": "disable",
+    "math": "enable",
+    "os": "disable",
+    "package": "enable",
+    "string": "enable",
+    "table": "enable",
+    "utf8": "disable"
+  },
+  "workspace.ignoreDir": [
+    ".chariot-cache",
+    ".chariot-rootfs"
+  ],
+  "workspace.library": [
+    ".chariot-lsp-support"
+  ],
+  "workspace.useGitIgnore": true
+}

@@ -1,0 +1,9 @@
+lua_path = "chariot.lua"
+
+[global_environment]
+target_prefix = "/usr"
+
+[rootfs]
+version = "archlinux"
+hash = "40ce678fdf7e6f22151377f07f4b5b15112fc254ccddd636c25c6e1819a418c4"
+url = "./extras/@VERSION@_@ARCH@.toml"
